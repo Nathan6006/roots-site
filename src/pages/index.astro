@@ -23,6 +23,12 @@ import homeImage2 from "../assets/images/homeImage2.jpg";
 
 const filmId = "n6i_r8BI4jc"; // our intro film on YouTube
 
+// The two smaller story cards: clip beside text on small tablets and wide
+// screens, clip above text otherwise.
+const storySide =
+  "grid overflow-hidden rounded-3xl sm:max-md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] xl:col-span-5 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]";
+const storySizes = "(min-width: 1280px) 240px, (min-width: 768px) 50vw, (min-width: 640px) 45vw, 100vw";
+
 // The hero numbers. The CO2 figure loses its unit so it reads as a number;
 // the label carries the unit and the "projected" caveat instead.
 const co2 = stats.co2AbsorbedYearly.replace(/\s*tons?$/i, "");
@@ -186,60 +192,90 @@ const heroStats = [
     </YouTubeFilm>
   </section>
 
-  <!-- Story: the why, made specific -->
-  <section class="page-wrap mt-24">
-    <div class="grid items-center gap-12 md:grid-cols-2" data-reveal>
-      <!-- Stock footage of logging in general, not a place we work. -->
-      <div class="relative aspect-[4/3] overflow-hidden rounded-3xl ring-1 ring-canopy/10">
-        <BackgroundVideo
-          name="story-logging"
-          poster={loggingPoster}
-          alt="Aerial view of a logging yard, with a loader carrying cut logs across bare red earth"
-          widths={[480, 768, 1050]}
-          sizes="(min-width: 1152px) 540px, (min-width: 768px) 50vw, 100vw"
-          quality={65}
-          sources={[640, 960]}
-          class="absolute inset-0"
-        />
-      </div>
-      <div>
-        <p class="text-sm font-600 uppercase tracking-[0.14em] text-moss">Why we plant</p>
-        <h2 class="mt-3 font-display text-3xl font-600 leading-tight text-canopy sm:text-4xl">
-          The forests near home are thinning out.
-        </h2>
-        <p class="mt-5 leading-relaxed text-soil/75">
-          Across our corner of Ohio, woodlots are being cleared, fields sit bare,
-          and the native trees that once held the soil and cooled the summers are
-          disappearing faster than they're coming back. The wildlife that depends
-          on them goes with them.
-        </p>
-        <p class="mt-4 leading-relaxed text-soil/75">
-          You can see it from the road, and it's something a group of students
-          with shovels can actually help fix. That's why we started.
-        </p>
-      </div>
-    </div>
+  <!-- Story: why we plant, what we do, and why trees, as one grid. Our
+       photo is the big card, its text on a card over the sky; the two smaller
+       cards pair a stock clip with its text. The clips are stock footage,
+       not our sites, so they carry no captions. On phones the order is why,
+       what, why trees. -->
+  <section class="page-wrap mt-24" data-reveal>
+    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-12 xl:grid-rows-2">
+      <article class="relative min-h-[33rem] overflow-hidden rounded-3xl ring-1 ring-canopy/10 max-md:order-2 md:col-span-2 md:min-h-[26rem] xl:col-span-7 xl:row-span-2 xl:min-h-[36rem]">
+        <Image src={homeImage2} alt="Two students marking planting spots with flags in an open field at the edge of the woods" widths={[480, 768, 1152]} sizes="(min-width: 1280px) 58vw, 100vw" quality={65} loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover object-[78%_70%]" />
+        <div class="absolute inset-x-3 top-3 rounded-2xl bg-paper/95 p-6 shadow-sm shadow-canopy/10 backdrop-blur sm:inset-x-auto sm:left-4 sm:top-4 sm:max-w-md sm:p-8">
+          <p class="text-sm font-600 uppercase tracking-[0.14em] text-moss">What we do</p>
+          <h2 class="mt-3 font-display text-2xl font-600 leading-tight text-canopy sm:text-3xl">
+            Native trees, in the ground, by students.
+          </h2>
+          <!-- Shorter on phones, so the card doesn't cover the students. -->
+          <p class="mt-4 leading-relaxed text-soil/75">
+            <span class="sm:hidden">We turn unused acres into young native forests with the landowners, then look after the trees as they take hold. Students run every project, with foresters guiding.</span>
+            <span class="max-sm:hidden">We work with landowners to turn unused acres into young native forests: matching species to the land, planting them, and looking after them as they take hold. Students run every project, with guidance from professional foresters.</span>
+          </p>
+        </div>
+      </article>
 
-    <div class="mt-20 grid items-center gap-12 md:grid-cols-2" data-reveal>
-      <div class="md:order-2">
-        <p class="text-sm font-600 uppercase tracking-[0.14em] text-moss">What we do</p>
-        <h2 class="mt-3 font-display text-3xl font-600 leading-tight text-canopy sm:text-4xl">
-          Native trees, in the ground, by students.
-        </h2>
-        <p class="mt-5 leading-relaxed text-soil/75">
-          We work directly with local landowners to turn unused acres into young
-          native forests. That means matching the right species to the land,
-          planting them, and looking after them as they take hold. Every project is run by
-          students, with guidance from professional foresters.
-        </p>
-        <p class="mt-4 leading-relaxed text-soil/75">
-          Over the years those acres fill back in with trees, and the birds and
-          animals that left start coming back.
-        </p>
-      </div>
-      <div class="overflow-hidden rounded-3xl ring-1 ring-canopy/10 md:order-1">
-        <Image src={homeImage2} alt="Two students marking planting spots with flags in an open field at the edge of the woods" widths={[480, 768, 1152]} sizes="(min-width: 1152px) 540px, (min-width: 768px) 50vw, 100vw" quality={65} loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover" />
-      </div>
+      <article class:list={[storySide, "bg-cream/70 ring-1 ring-canopy/10 max-md:order-1"]}>
+        <!-- Stock footage of logging in general, not a place we work. -->
+        <div class="relative min-h-[13rem]">
+          <BackgroundVideo
+            name="story-logging"
+            poster={loggingPoster}
+            alt="Aerial view of a logging yard, with a loader carrying cut logs across bare red earth"
+            widths={[320, 480, 768]}
+            sizes={storySizes}
+            quality={65}
+            sources={[640, 960]}
+            control={false}
+            class="absolute inset-0"
+          />
+        </div>
+        <div class="flex flex-col justify-center p-7 sm:p-8">
+          <p class="text-sm font-600 uppercase tracking-[0.14em] text-moss">Why we plant</p>
+          <h2 class="mt-2.5 font-display text-2xl leading-snug text-canopy">The forests near home are thinning out.</h2>
+          <p class="mt-3 text-[0.95rem] leading-relaxed text-soil/75">
+            Woodlots near home are being cleared, and native trees are
+            disappearing faster than they come back. Students with shovels can
+            help fix that.
+          </p>
+        </div>
+      </article>
+
+      <article class:list={[storySide, "bg-canopy max-md:order-3"]}>
+        <!-- The canopy clip is the base and carries the section's pause
+             button; the emissions clip fades in over it and back out (see the
+             script below), so the tile reads as smoke, then forest. -->
+        <div class="relative min-h-[13rem]" data-swap>
+          <BackgroundVideo
+            name="band-canopy"
+            poster={canopyPoster}
+            alt="Top-down view of a dense forest canopy split by a narrow road"
+            widths={[320, 480, 768]}
+            sizes={storySizes}
+            quality={65}
+            class="absolute inset-0"
+          />
+          <div data-swap-layer class="absolute inset-0 opacity-0 transition-opacity duration-1000">
+            <BackgroundVideo
+              name="band-emissions"
+              poster={emissionsPoster}
+              alt="Industrial smokestacks in silhouette with clouds of smoke and steam rolling into a hazy sky"
+              widths={[320, 480, 768]}
+              sizes={storySizes}
+              quality={65}
+              control={false}
+              class="absolute inset-0"
+            />
+          </div>
+        </div>
+        <div class="flex flex-col justify-center p-7 sm:p-8">
+          <p class="text-sm font-600 uppercase tracking-[0.14em] text-sprout">Why trees</p>
+          <h2 class="mt-2.5 font-display text-2xl leading-snug text-paper">Trees take carbon back out of the air.</h2>
+          <p class="mt-3 text-[0.95rem] leading-relaxed text-paper/75">
+            Burning fuel puts carbon dioxide into the air. A growing tree pulls it
+            back out and stores it in its wood for as long as it stands.
+          </p>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -247,49 +283,6 @@ const heroStats = [
        restore the "Read the full planting log" link here; see
        src/pages/log.astro.) -->
   <EventCarousel />
-
-  <!-- Why trees: two stock clips side by side, emissions and a closed
-       canopy. Neither is one of our sites; keep the labels generic. -->
-  <section class="page-wrap mt-24" data-reveal>
-    <div class="max-w-2xl">
-      <p class="text-sm font-600 uppercase tracking-[0.14em] text-moss">Why trees</p>
-      <h2 class="mt-3 font-display text-3xl font-600 leading-tight text-canopy sm:text-4xl">
-        Trees take carbon back out of the air.
-      </h2>
-      <p class="mt-5 leading-relaxed text-soil/75">
-        Burning fuel puts carbon dioxide into the atmosphere, where it traps
-        heat and warms the climate. A growing tree pulls that carbon back out
-        and stores it in its wood for as long as it stands.
-      </p>
-    </div>
-    <div class="mt-10 grid gap-6 md:grid-cols-2">
-      <div class="relative aspect-[4/3] overflow-hidden rounded-3xl ring-1 ring-canopy/10">
-        <BackgroundVideo
-          name="band-emissions"
-          poster={emissionsPoster}
-          alt="Industrial smokestacks in silhouette with clouds of smoke and steam rolling into a hazy sky"
-          widths={[480, 768, 1120]}
-          sizes="(min-width: 1152px) 540px, (min-width: 768px) 50vw, 100vw"
-          quality={65}
-          control={false}
-          class="absolute inset-0"
-        />
-        <p class="absolute bottom-4 left-4 rounded-full bg-paper/90 px-4 py-1.5 text-xs font-600 uppercase tracking-[0.14em] text-canopy">Emissions</p>
-      </div>
-      <div class="relative aspect-[4/3] overflow-hidden rounded-3xl ring-1 ring-canopy/10">
-        <BackgroundVideo
-          name="band-canopy"
-          poster={canopyPoster}
-          alt="Top-down view of a dense forest canopy split by a narrow road"
-          widths={[480, 768, 1120]}
-          sizes="(min-width: 1152px) 540px, (min-width: 768px) 50vw, 100vw"
-          quality={65}
-          class="absolute inset-0"
-        />
-        <p class="absolute bottom-4 left-4 rounded-full bg-paper/90 px-4 py-1.5 text-xs font-600 uppercase tracking-[0.14em] text-canopy">Canopy</p>
-      </div>
-    </div>
-  </section>
 
   <!-- Chapters. Numbers only on the home page; the US cities live on the
        map pins and on /chapter/. The chapters abroad get the small world map
@@ -408,4 +401,31 @@ const heroStats = [
     }}
   />
 
+  <script>
+    // Why trees: every few seconds, fade the emissions clip in over the
+    // canopy clip, then back out. It holds still on the canopy with reduced
+    // motion, and stops while the videos are paused (BackgroundVideo's pause
+    // button stores its state under this key).
+    const KEY = "rot-bg-video";
+    const layer = document.querySelector<HTMLElement>("[data-swap] [data-swap-layer]");
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (layer && !still) {
+      const paused = () => {
+        try {
+          return localStorage.getItem(KEY) === "paused";
+        } catch {
+          return false;
+        }
+      };
+      let smoke = false;
+      const show = (on: boolean) => {
+        smoke = on;
+        layer.style.opacity = on ? "1" : "0";
+      };
+      setInterval(() => {
+        if (!document.hidden && !paused()) show(!smoke);
+      }, 4500);
+      if (!paused()) show(true);
+    }
+  </script>
 </Layout>
