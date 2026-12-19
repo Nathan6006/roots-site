@@ -55,13 +55,15 @@ const videos = [
   {
     name: "home-hero",
     sizes: HERO,
+    // Opens on whole forest, not a single plant: the first frame is also the
+    // poster, so it is what most visitors see first.
     segments: [
-      // Flipped so the sapling sits on the right, away from the heading.
-      { id: "pexels-32746150", start: 0, length: 7.1, flip: true, focus: 0.71 }, // sapling close-up
       { id: "pexels-28498901", start: 0, length: 6.2 }, // mist over broadleaf canopy
       { id: "mixkit-51447", start: 2, length: 7.5, focus: 0.45 }, // river through forest
       { id: "mixkit-34371", start: 0, length: 7.0, focus: 0.58 }, // sun through leaves, close-up
       { id: "pexels-8525755", start: 52, length: 8.5, focus: 0.38 }, // wooded valley at sunset
+      // Flipped so the sapling sits on the right, away from the heading.
+      { id: "pexels-32746150", start: 0, length: 7.1, flip: true, focus: 0.71 }, // sapling close-up
     ],
   },
   { name: "story-logging", sizes: SMALL, segments: [{ id: "pexels-2711297", start: 0, length: 11 }] },

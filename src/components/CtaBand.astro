@@ -15,7 +15,7 @@ const {
 } = Astro.props;
 ---
 
-<section class="mx-auto mt-24 max-w-6xl px-6" data-reveal>
+<section class="page-wrap mt-24" data-reveal>
   <div class="relative overflow-hidden rounded-3xl bg-canopy px-8 py-14 text-center shadow-sm ring-1 ring-canopy/20 sm:px-14 sm:py-16">
     <!-- Topographic contour lines, like the corner of a USGS map. Two nests of
          rings sit where the old glow blobs were: top right and bottom left. -->
@@ -67,14 +67,15 @@ const {
       <div class="mt-9 flex flex-wrap justify-center gap-4">
         <a
           href={primary.href}
-          class="rounded-full bg-paper px-8 py-3.5 text-base font-600 text-canopy shadow-md transition-colors duration-200 hover:bg-sprout"
+          class="btn btn-light"
         >
           {primary.label}
+          <span class="btn-arrow" aria-hidden="true">&rarr;</span>
         </a>
         {secondary && (
           <a
             href={secondary.href}
-            class="rounded-full border border-paper/60 px-8 py-3.5 text-base font-600 text-paper transition-colors duration-200 hover:bg-paper/15"
+            class="btn btn-ghost-light"
           >
             {secondary.label}
           </a>

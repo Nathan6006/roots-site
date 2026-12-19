@@ -1,11 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import StatBlock from "../components/StatBlock.astro";
 import EventCarousel from "../components/EventCarousel.astro";
 import CtaBand from "../components/CtaBand.astro";
 import BackgroundVideo from "../components/BackgroundVideo.astro";
-import ChapterMap from "../components/ChapterMap.astro";
-import { chapterCount, stateCount, spell } from "../lib/chapters";
+import ChapterReach from "../components/ChapterReach.astro";
+import {
+  stateCount,
+  totalChapterCount,
+  countryCount,
+  reach,
+} from "../lib/chapters";
 import stats from "../data/stats.json";
 import { Image } from "astro:assets";
 import homeHeroPoster from "../assets/images/video/home-hero.jpg";
@@ -18,23 +22,33 @@ import YouTubeFilm from "../components/YouTubeFilm.astro";
 import homeImage2 from "../assets/images/homeImage2.jpg";
 
 const filmId = "n6i_r8BI4jc"; // our intro film on YouTube
-const counties = stats.counties.join(", ").replace(/, ([^,]*)$/, ", and $1");
+
+// The hero numbers. The CO2 figure loses its unit so it reads as a number;
+// the label carries the unit and the "projected" caveat instead.
+const co2 = stats.co2AbsorbedYearly.replace(/\s*tons?$/i, "");
+const heroStats = [
+  { value: stats.treesPlanted, label: "Trees planted" },
+  { value: co2, label: "Tons of CO\u2082 a year, projected at maturity" },
+  { value: String(totalChapterCount), label: "Student chapters" },
+  { value: stats.kidsTaught, label: "Kids taught in our environmental classes" },
+];
 ---
 
 <Layout
-  title="Youth-led tree planting in Northeast Ohio | Roots of Tomorrow"
-  description={`Student-led 501(c)(3) planting native trees across ${counties} counties in Northeast Ohio. ${stats.treesPlanted} in the ground so far.`}
+  title="Youth-led native tree planting | Roots of Tomorrow"
+  description={`Student-led 501(c)(3) that started planting native trees in Northeast Ohio, now with chapters in ${reach}. ${stats.treesPlanted} trees so far.`}
 >
-  <!-- Hero -->
-  <section class="relative flex min-h-[67vh] items-center overflow-hidden">
+  <!-- Hero: a statement as the headline, the name above it, and the
+       headline numbers along the bottom of the video. -->
+  <section class="relative flex min-h-[min(92svh,60rem)] flex-col overflow-hidden">
     <!-- Parallax background -->
-    <!-- Stock footage, not our sites: a sapling close-up, then forest shots
-         crossfading in one 30-second loop. -->
+    <!-- Stock footage, not our sites: forest shots (mist over a canopy
+         first, a sapling close-up last) crossfading in one 30-second loop. -->
     <BackgroundVideo
       id="hero-bg"
       name="home-hero"
       poster={homeHeroPoster}
-      alt="A young sapling with pale new leaves against a soft green forest background"
+      alt="Aerial view of mist drifting over a dense green forest canopy"
       widths={[640, 828, 1280, 1600, 1920]}
       sizes="100vw"
       quality={60}
@@ -47,30 +61,43 @@ const counties = stats.counties.join(", ").replace(/, ([^,]*)$/, ", and $1");
     />
     <!-- Overlay: even on phones, where the text spans the width; on wider
          screens darkest behind the text and lighter on the right. These
-         strengths, with the eyebrow and subtitle in full paper, keep every
-         frame of the loop at WCAG AA (4.5:1) behind the text. Recheck if the
-         clips or the overlay change. -->
+         strengths, with the text in full paper, keep every frame of the loop
+         at WCAG AA (4.5:1) behind the text. Recheck if the clips or the
+         overlay change. -->
     <div class="pointer-events-none absolute inset-0 bg-canopy/72 md:bg-transparent md:bg-gradient-to-r md:from-canopy/80 md:via-canopy/62 md:to-canopy/20"></div>
+    <!-- Darker bottom edge behind the numbers, which run the full width. -->
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-canopy/80 to-transparent"></div>
     <!-- Soft fade into the page below -->
     <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24" style="background: linear-gradient(to bottom, rgba(251,250,245,0) 0%, rgba(251,250,245,0.02) 45%, rgba(251,250,245,0.08) 65%, rgba(251,250,245,0.2) 80%, rgba(251,250,245,0.45) 90%, rgba(251,250,245,0.75) 96%, rgba(251,250,245,1) 100%);"></div>
     <!-- Content -->
-    <div class="rise-in relative mx-auto w-full max-w-6xl px-8 pb-16 pt-24">
-      <p class="mb-5 text-xs font-600 uppercase tracking-[0.14em] text-paper">Native tree planting in Northeast Ohio</p>
-      <h1 class="max-w-4xl font-display text-5xl font-600 leading-[1.04] text-paper sm:text-7xl md:text-8xl">
-        Roots of<br />Tomorrow
-      </h1>
-      <p class="mt-7 max-w-xl text-xl leading-relaxed text-paper">
-        A youth-led nonprofit planting native trees and bringing forests back
-        in Northeast Ohio.
-      </p>
-      <div class="mt-10 flex flex-wrap gap-4">
-        <a href="/get-involved/" class="rounded-full bg-paper px-8 py-3.5 text-base font-600 text-canopy shadow-md transition-colors duration-200 hover:bg-sprout">
-          Get Involved
-        </a>
-        <a href="/donate/" class="rounded-full border border-paper/60 px-8 py-3.5 text-base font-600 text-paper backdrop-blur-sm transition-colors duration-200 hover:bg-paper/15">
-          Donate
-        </a>
+    <div class="relative flex flex-1 items-center">
+      <div class="rise-in page-wrap pb-16 pt-24">
+        <p class="mb-5 font-display text-3xl font-600 text-sprout sm:text-4xl lg:text-5xl">Roots of Tomorrow</p>
+        <h1 class="max-w-5xl font-display text-5xl font-600 leading-[1.02] text-paper sm:text-7xl md:text-8xl">
+          Students putting forests back
+          <span class="mt-5 block max-w-3xl text-2xl font-500 leading-snug sm:text-3xl md:text-4xl">&hellip;and growing the next generation of climate leaders.</span>
+        </h1>
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a href="/get-involved/" class="btn btn-light">
+            Get Involved
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="/donate/" class="btn btn-ghost-light">
+            Donate
+          </a>
+        </div>
       </div>
+    </div>
+    <!-- The numbers, from stats.json. Two by two on phones. -->
+    <div class="relative page-wrap pb-28">
+      <dl class="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-paper/30 pt-6 md:grid-cols-4 md:gap-10">
+        {heroStats.map((s) => (
+          <div class="flex flex-col-reverse justify-end">
+            <dt class="mt-1.5 text-xs leading-snug text-paper/85 sm:text-sm">{s.label}</dt>
+            <dd class="font-display text-4xl font-600 tabular-nums text-paper sm:text-5xl lg:text-6xl" data-count={s.value}>{s.value}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
 
@@ -83,14 +110,9 @@ const counties = stats.counties.join(", ").replace(/, ([^,]*)$/, ", and $1");
     }
   </script>
 
-  <!-- Stats -->
-  <section class="mx-auto max-w-6xl mt-8 px-6" data-reveal>
-    <StatBlock />
-  </section>
-
   <!-- Who stands behind the work. The relationship labels are deliberate:
        "partnership" only where it's a real partnership, "guidance" for ODNR. -->
-  <section class="mx-auto mt-14 max-w-6xl px-6" data-reveal>
+  <section class="page-wrap mt-14" data-reveal>
     <div class="flex flex-col items-center gap-10 text-center sm:flex-row sm:flex-wrap sm:items-start sm:justify-center sm:gap-x-12 sm:gap-y-8">
       <div>
         <p class="text-[11px] font-600 uppercase tracking-[0.14em] text-moss">In partnership with</p>
@@ -116,9 +138,10 @@ const counties = stats.counties.join(", ").replace(/, ([^,]*)$/, ", and $1");
     </div>
   </section>
 
-  <!-- Mission -->
-  <section class="mt-16 bg-cream/60 px-6 py-16 sm:py-20" data-reveal>
-    <div class="mx-auto max-w-3xl text-center">
+  <!-- Mission: on the page background, set off by the leaf and the
+       larger type rather than a panel. -->
+  <section class="mt-16 page-px" data-reveal>
+    <div class="mx-auto max-w-4xl text-center">
       <svg
         viewBox="0 0 24 24"
         fill="none"
@@ -133,9 +156,9 @@ const counties = stats.counties.join(", ").replace(/, ([^,]*)$/, ", and $1");
         <path d="M4 20c4-6 8-10 14-14" />
       </svg>
       <p class="mt-6 font-display text-2xl font-500 leading-snug text-canopy sm:text-[2rem]">
-        We're a <span class="text-leaf underline decoration-sprout/70 decoration-2 underline-offset-[6px]">501(c)(3) student-led nonprofit</span> based in
-        Northeast Ohio. We plant native trees across {counties} counties to bring back
-        the forests that used to grow there.
+        We're a <span class="text-leaf underline decoration-sprout/70 decoration-2 underline-offset-[6px]">501(c)(3) student-led nonprofit</span> started
+        in Northeast Ohio, where we plant native trees and run environmental
+        education for underserved communities. Students now run chapters in {reach}.
       </p>
     </div>
   </section>
@@ -143,7 +166,7 @@ const counties = stats.counties.join(", ").replace(/, ([^,]*)$/, ", and $1");
   <!-- Our film: a plain YouTube embed, with a link to the video on YouTube
        above it for anyone the player fails for. The track is CC BY, so the credit
        has to stay. -->
-  <section class="mx-auto mt-24 max-w-6xl px-6" data-reveal>
+  <section class="page-wrap mt-20" data-reveal>
     <h2 class="max-w-2xl font-display text-3xl font-600 leading-tight text-canopy sm:text-4xl">
       Meet Roots of Tomorrow.
     </h2>
@@ -164,7 +187,7 @@ const counties = stats.counties.join(", ").replace(/, ([^,]*)$/, ", and $1");
   </section>
 
   <!-- Story: the why, made specific -->
-  <section class="mx-auto mt-24 max-w-6xl px-6">
+  <section class="page-wrap mt-24">
     <div class="grid items-center gap-12 md:grid-cols-2" data-reveal>
       <!-- Stock footage of logging in general, not a place we work. -->
       <div class="relative aspect-[4/3] overflow-hidden rounded-3xl ring-1 ring-canopy/10">
@@ -220,9 +243,14 @@ const counties = stats.counties.join(", ").replace(/, ([^,]*)$/, ", and $1");
     </div>
   </section>
 
+  <!-- Past Events, here and abroad. (When the Planting Log comes back,
+       restore the "Read the full planting log" link here; see
+       src/pages/log.astro.) -->
+  <EventCarousel />
+
   <!-- Why trees: two stock clips side by side, emissions and a closed
        canopy. Neither is one of our sites; keep the labels generic. -->
-  <section class="mx-auto mt-24 max-w-6xl px-6" data-reveal>
+  <section class="page-wrap mt-24" data-reveal>
     <div class="max-w-2xl">
       <p class="text-sm font-600 uppercase tracking-[0.14em] text-moss">Why trees</p>
       <h2 class="mt-3 font-display text-3xl font-600 leading-tight text-canopy sm:text-4xl">
@@ -263,15 +291,58 @@ const counties = stats.counties.join(", ").replace(/, ([^,]*)$/, ", and $1");
     </div>
   </section>
 
-  <!-- Past Events. (When the Planting Log comes back, restore the
-       "Read the full planting log" link here; see src/pages/log.astro.) -->
-  <EventCarousel />
+  <!-- Chapters. Numbers only on the home page; the US cities live on the
+       map pins and on /chapter/. The chapters abroad get the small world map
+       under it, with their places written out. -->
+  <section class="mt-24 bg-cream/60 page-px py-20">
+    <div class="grid items-center gap-12 lg:grid-cols-2" data-reveal>
+      <div>
+        <p class="text-sm font-600 uppercase tracking-[0.14em] text-moss">Chapters</p>
+        <h2 class="mt-3 font-display text-3xl font-600 leading-tight text-canopy sm:text-4xl">
+          It started in Ohio. Now it's in {reach}.
+        </h2>
+        <p class="mt-5 leading-relaxed text-soil/75">
+          High schoolers in other states, and now other countries, run Roots
+          of Tomorrow chapters of their own, planting trees or teaching in
+          their towns. We help each one with funding and coverage under our
+          501(c)(3).
+        </p>
+
+        <dl class="mt-8 flex gap-8 sm:gap-10">
+          <div class="flex flex-col-reverse">
+            <dt class="mt-1 text-sm font-500 uppercase tracking-wider text-moss">Chapters</dt>
+            <dd class="font-display text-5xl font-600 tabular-nums text-canopy" data-count={String(totalChapterCount)}>{totalChapterCount}</dd>
+          </div>
+          <div class="flex flex-col-reverse border-l border-canopy/15 pl-8 sm:pl-10">
+            <dt class="mt-1 text-sm font-500 uppercase tracking-wider text-moss">States</dt>
+            <dd class="font-display text-5xl font-600 tabular-nums text-canopy" data-count={String(stateCount)}>{stateCount}</dd>
+          </div>
+          <div class="flex flex-col-reverse border-l border-canopy/15 pl-8 sm:pl-10">
+            <dt class="mt-1 text-sm font-500 uppercase tracking-wider text-moss">Countries</dt>
+            <dd class="font-display text-5xl font-600 tabular-nums text-canopy" data-count={String(countryCount)}>{countryCount}</dd>
+          </div>
+        </dl>
+
+        <a
+          href="/chapter/"
+          class="mt-9 btn btn-solid"
+        >
+          Start a chapter
+          <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="flex w-full justify-center">
+        <ChapterReach />
+      </div>
+    </div>
+  </section>
 
   <!-- What the landowners say. VERBATIM ONLY inside quotation marks: these are
        exact sentences from landowners' recommendation letters and the Maple
        Leaf article. Trim with an ellipsis if you must; never reword quoted
        text, and never use a quote that names a student inside the quote. -->
-  <section class="mx-auto mt-24 max-w-6xl px-6" data-reveal>
+  <section class="page-wrap mt-24" data-reveal>
     <div class="max-w-2xl">
       <p class="text-sm font-600 uppercase tracking-[0.14em] text-moss">From the landowners</p>
       <h2 class="mt-3 font-display text-3xl font-600 leading-tight text-canopy sm:text-4xl">
@@ -325,47 +396,6 @@ const counties = stats.counties.join(", ").replace(/, ([^,]*)$/, ", and $1");
         </figcaption>
       </figure>
 
-    </div>
-  </section>
-
-  <!-- Chapters. Numbers only on the home page; the list of cities lives on
-       the map pins and on /chapter/. -->
-  <section class="mt-24 bg-cream/60 px-6 py-20">
-    <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2" data-reveal>
-      <div>
-        <p class="text-sm font-600 uppercase tracking-[0.14em] text-moss">Beyond Northeast Ohio</p>
-        <h2 class="mt-3 font-display text-3xl font-600 leading-tight text-canopy sm:text-4xl">
-          It started here. Now it's in {spell(stateCount)} states.
-        </h2>
-        <p class="mt-5 leading-relaxed text-soil/75">
-          High schoolers in other states now run Roots of Tomorrow chapters of
-          their own, planting trees or teaching in their towns. We help each
-          one with funding and coverage under our 501(c)(3).
-        </p>
-
-        <dl class="mt-8 flex gap-10">
-          <div class="flex flex-col-reverse">
-            <dt class="mt-1 text-sm font-500 uppercase tracking-wider text-moss">Chapters</dt>
-            <dd class="font-display text-5xl font-600 tabular-nums text-canopy" data-count={String(chapterCount)}>{chapterCount}</dd>
-          </div>
-          <div class="flex flex-col-reverse border-l border-canopy/15 pl-10">
-            <dt class="mt-1 text-sm font-500 uppercase tracking-wider text-moss">States</dt>
-            <dd class="font-display text-5xl font-600 tabular-nums text-canopy" data-count={String(stateCount)}>{stateCount}</dd>
-          </div>
-        </dl>
-
-        <a
-          href="/chapter/"
-          class="group mt-9 inline-flex items-center gap-2 rounded-full bg-canopy px-7 py-3.5 text-base font-600 text-paper shadow-sm transition-colors duration-200 hover:bg-leaf"
-        >
-          Start a chapter
-          <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
-        </a>
-      </div>
-
-      <div class="flex justify-center lg:justify-self-center">
-        <ChapterMap />
-      </div>
     </div>
   </section>
 

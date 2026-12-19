@@ -38,7 +38,7 @@ const givingDetails = [
     />
     <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-canopy/70 via-canopy/60 to-canopy/80"></div>
     <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24" style="background: linear-gradient(to bottom, rgba(251,250,245,0) 0%, rgba(251,250,245,0.02) 45%, rgba(251,250,245,0.08) 65%, rgba(251,250,245,0.2) 80%, rgba(251,250,245,0.45) 90%, rgba(251,250,245,0.75) 96%, rgba(251,250,245,1) 100%);"></div>
-    <div class="rise-in relative mx-auto w-full max-w-6xl px-8 pb-16 pt-24">
+    <div class="rise-in relative page-wrap pb-16 pt-24">
       <p class="mb-5 text-xs font-600 uppercase tracking-[0.14em] text-sprout">Donate</p>
       <h1 class="max-w-3xl font-display text-5xl font-600 leading-tight text-paper sm:text-7xl">
         Fund the next tree planting season.
@@ -49,8 +49,9 @@ const givingDetails = [
         nonprofit, so your gift is tax-deductible.
       </p>
       <div class="mt-10 flex flex-wrap items-center gap-4">
-        <a href={stats.donateUrl} class="rounded-full bg-paper px-8 py-3.5 text-base font-600 text-canopy shadow-md transition-colors duration-200 hover:bg-sprout">
+        <a href={stats.donateUrl} class="btn btn-light">
           Donate Now
+          <span class="btn-arrow" aria-hidden="true">&rarr;</span>
         </a>
         <span class="text-sm font-500 text-paper/70">Fiscally sponsored by the Hack Foundation</span>
       </div>
@@ -66,7 +67,7 @@ const givingDetails = [
     }
   </script>
 
-  <section class="mx-auto max-w-6xl px-6 py-20" data-reveal>
+  <section class="page-wrap py-20" data-reveal>
     <p class="text-sm font-600 uppercase tracking-[0.14em] text-moss">Your gift supports</p>
     <div class="mt-10 grid gap-6 md:grid-cols-3">
       {givingDetails.map((item) => (
@@ -78,8 +79,8 @@ const givingDetails = [
     </div>
   </section>
 
-  <section class="bg-cream/50 px-6 py-16">
-    <div class="mx-auto grid max-w-6xl gap-8 md:grid-cols-3" data-reveal>
+  <section class="bg-cream/50 page-px py-16">
+    <div class="grid gap-8 md:grid-cols-3" data-reveal>
       <div>
         <p class="text-sm font-600 uppercase tracking-[0.14em] text-moss">Impact so far</p>
         <h2 class="mt-3 font-display text-3xl font-600 leading-tight text-canopy">

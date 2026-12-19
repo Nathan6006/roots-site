@@ -7,6 +7,9 @@ import event4 from "../assets/images/events/event4.jpg";
 import event5 from "../assets/images/events/event5.jpg";
 import event6 from "../assets/images/events/event6.jpg";
 import event7 from "../assets/images/events/event7.jpg";
+import zimbabwe1 from "../assets/images/events/zimbabwe1.jpg";
+import zimbabwe2 from "../assets/images/events/zimbabwe2.jpg";
+import zimbabwe3 from "../assets/images/events/zimbabwe3.jpg";
 // Two presentations of the same past-event photos:
 //  - Mobile: a simple swipe / click-through slideshow (the marquee transform
 //    animation was unreliable on phones, so we avoid it there entirely).
@@ -26,11 +29,19 @@ import event7 from "../assets/images/events/event7.jpg";
 // Images. It is never shown on screen. `caption` is the visible label; filling
 // one in makes the caption appear over the photo, so leave it empty until you
 // have the real date, place, and count for that day.
-const photos = [
+//
+// The three zimbabwe* photos are from the Zimbabwe chapter. They're mixed in
+// with the Ohio ones, starting with the two that show our sign, so the loop
+// opens on them. `position` moves the crop (CSS object-position) for a photo
+// whose subject isn't in the middle; the desktop tiles are square.
+const photos: { src: ImageMetadata; alt: string; caption: string; position?: string }[] = [
+  { src: zimbabwe1, alt: "Two volunteers seated beside a Roots of Tomorrow sign, with rows of seedlings in bottles behind them", caption: "", position: "18% 50%" },
   { src: event1, alt: "A student digging a planting hole with a spade in a grassy field", caption: "" },
+  { src: zimbabwe2, alt: "Volunteers in matching shirts and sun hats standing on a dirt road, one holding a Roots of Tomorrow sign", caption: "" },
   { src: event2, alt: "Volunteers in rain gear spread along a line of orange marker flags at the edge of the woods", caption: "" },
   { src: event3, alt: "Three students standing on a fallen log in a field staked out for planting", caption: "" },
   { src: event4, alt: "An orange marker flag along the tree line of a green field on a rainy spring day", caption: "" },
+  { src: zimbabwe3, alt: "Students in green and yellow school tracksuits holding a potted seedling and hoes, with mountains behind them", caption: "" },
   { src: event5, alt: "Students and adult volunteers standing with shovels on freshly turned ground", caption: "" },
   { src: event6, alt: "Students and volunteers with muddy shovels and boots at the end of a rainy planting day", caption: "" },
   { src: event7, alt: "A student breaking ground with a spade in a bare field in front of a winter treeline", caption: "" },
@@ -38,10 +49,10 @@ const photos = [
 const track = [...photos, ...photos];
 ---
 
-<section class="mx-auto max-w-6xl px-6 pt-24" data-reveal>
+<section class="page-wrap pt-24" data-reveal>
   <p class="text-sm font-600 uppercase tracking-[0.14em] text-moss">Past Events</p>
   <h2 class="mt-3 font-display text-3xl font-600 leading-tight text-canopy sm:text-4xl">
-    Planting days across Northeast Ohio.
+    Recent planting days.
   </h2>
 
   <!-- Mobile: swipe or tap the arrows to move through the photos. -->
@@ -58,6 +69,7 @@ const track = [...photos, ...photos];
             loading="lazy"
             decoding="async"
             class="aspect-[4/3] w-full object-cover"
+            style={p.position && `object-position: ${p.position}`}
           />
           {p.caption && (
             <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-canopy/85 to-transparent px-4 pb-3 pt-10 text-xs font-500 text-paper">
@@ -98,6 +110,7 @@ const track = [...photos, ...photos];
             loading="lazy"
             decoding="async"
             class="h-full w-full object-cover"
+            style={p.position && `object-position: ${p.position}`}
           />
           {p.caption && (
             <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-canopy/85 to-transparent px-4 pb-3 pt-10 text-xs font-500 text-paper">
@@ -138,7 +151,8 @@ const track = [...photos, ...photos];
     mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
   }
   .track {
-    animation: event-scroll 38s linear infinite;
+    /* About 5.4s per photo; scale it if the photo count changes a lot. */
+    animation: event-scroll 54s linear infinite;
     will-change: transform;
   }
   /* Pause when a visitor hovers so they can look at a photo. */

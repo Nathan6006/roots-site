@@ -35,7 +35,7 @@ const thankYouUrl = new URL("/thank-you/", Astro.site).href;
 ---
 
 <Layout title="Contact | Roots of Tomorrow" description="Send a message or email Roots of Tomorrow directly. Landowner questions and volunteer sign-ups reach the same inbox, and we read every one.">
-  <section class="mx-auto max-w-6xl px-6 pt-16 sm:pt-20">
+  <section class="page-wrap pt-16 sm:pt-20">
     <div class="max-w-2xl" data-reveal>
       <p class="text-sm font-600 uppercase tracking-[0.14em] text-moss">Contact</p>
       <h1 class="mt-3 font-display text-5xl font-600 leading-tight text-canopy sm:text-6xl">
@@ -104,9 +104,10 @@ const thankYouUrl = new URL("/thank-you/", Astro.site).href;
 
           <button
             type="submit"
-            class="justify-self-start rounded-full bg-canopy px-8 py-4 text-base font-600 text-paper shadow-md transition-colors duration-200 hover:bg-leaf"
+            class="justify-self-start btn btn-solid"
           >
             Send message
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
           </button>
         </form>
       </div>

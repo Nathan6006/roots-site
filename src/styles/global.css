@@ -161,3 +161,115 @@ select:focus-visible {
   font-family: var(--font-body);
   font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase;
 }
+
+/* Page width. Content sits against the left edge with a gutter that grows
+   with the screen, instead of being centred in a fixed-width column. Every
+   section uses the same gutter, so the logo, headings and body copy all
+   start on one line. `page-wrap` is the full container; `page-px` is the
+   gutter alone, for full-bleed bands whose background runs edge to edge. */
+@utility page-px {
+  padding-inline: 1.5rem;
+  @media (width >= 40rem) {
+    padding-inline: 2.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 4rem;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 5rem;
+  }
+}
+@utility page-wrap {
+  width: 100%;
+  padding-inline: 1.5rem;
+  @media (width >= 40rem) {
+    padding-inline: 2.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 4rem;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 5rem;
+  }
+}
+
+/* Buttons. One shape for every call to action on the site: `btn` plus one
+   colour:
+     btn-solid        dark green, on light backgrounds (the main action)
+     btn-ghost        outlined, on light backgrounds (the second action)
+     btn-light        paper, on dark green or over a photo (the main action)
+     btn-ghost-light  outlined, on dark green or over a photo
+   Add `btn-sm` for the nav. A main action can end in
+   <span class="btn-arrow" aria-hidden="true">&rarr;</span>, which nudges
+   right on hover. Spacing classes (mt-8 and so on) still apply on top. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.8rem 1.6rem;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--color-sprout);
+    outline-offset: 3px;
+  }
+  .btn-sm {
+    min-height: 2.5rem;
+    padding: 0.55rem 1.2rem;
+  }
+  .btn-arrow {
+    display: inline-block;
+    transition: transform 0.2s;
+  }
+  .btn:hover .btn-arrow {
+    transform: translateX(3px);
+  }
+
+  .btn-solid {
+    background-color: var(--color-canopy);
+    color: var(--color-paper);
+  }
+  .btn-solid:hover {
+    background-color: var(--color-leaf);
+  }
+  .btn-ghost {
+    border-color: color-mix(in srgb, var(--color-canopy) 30%, transparent);
+    color: var(--color-canopy);
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-canopy);
+    background-color: color-mix(in srgb, var(--color-canopy) 6%, transparent);
+  }
+  .btn-light {
+    background-color: var(--color-paper);
+    color: var(--color-canopy);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+  }
+  .btn-light:hover {
+    background-color: #fff;
+    box-shadow: 0 6px 20px -6px rgb(0 0 0 / 0.35);
+  }
+  .btn-ghost-light {
+    border-color: color-mix(in srgb, var(--color-paper) 55%, transparent);
+    color: var(--color-paper);
+  }
+  .btn-ghost-light:hover {
+    border-color: var(--color-paper);
+    background-color: color-mix(in srgb, var(--color-paper) 12%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-arrow { transition: none; }
+  }
+}

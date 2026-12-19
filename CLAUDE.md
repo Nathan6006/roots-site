@@ -44,7 +44,8 @@ before considering a task done.
       components/      reusable pieces
         Nav.astro
         Footer.astro
-        StatBlock.astro      pulls numbers from data/stats.json
+        ChapterReach.astro   US chapter map plus the world inset (home, chapter page)
+        WorldMap.astro       small world map of the chapters abroad
         Placeholder.astro    labeled placeholder for images not yet added
         BackgroundVideo.astro  muted looping stock clip over its poster image
         YouTubeFilm.astro    plain YouTube embed (the home page film)
@@ -103,7 +104,18 @@ config generates, each of which already carries its fallback stack. Headings are
 
 When adding UI, reuse these tokens and the existing patterns rather than
 introducing new colors or fonts. Match the spacing and rounding already in use
-(`rounded-2xl` / `rounded-3xl`, generous section padding, `max-w-6xl` containers).
+(`rounded-2xl` / `rounded-3xl`, generous section padding). Sections are
+left-aligned, not centred: wrap a section in `page-wrap` (full width plus the
+site gutter), or put `page-px` (the gutter alone) on a full-bleed band whose
+background runs edge to edge. Both live in `global.css`. Don't reintroduce
+`mx-auto max-w-6xl` containers; prose columns use `box-content max-w-3xl
+page-px` so they start on the same line as everything else.
+Buttons use the shared classes in `global.css`: `btn` plus `btn-solid` /
+`btn-ghost` on light backgrounds or `btn-light` / `btn-ghost-light` on dark
+ones, with an optional `btn-arrow` span on the main action. Don't hand-roll
+button classes. Note that `font-600` / `font-500` generate no CSS in
+Tailwind 4 (there is no numeric font-weight scale); use `font-semibold` or
+`font-medium` where a weight has to show.
 
 ## SEO conventions
 
@@ -215,8 +227,12 @@ directly; pass props instead.
   `ChapterMap.astro`), the filled-in state, and every chapter/state count on
   the home and chapter pages update from that. Lower 48 only; Alaska and
   Hawaii would need the inset math added. A chapter outside the US goes in
-  `internationalChapters` as `{ city, country, lat, lon }`, never in
-  `chapters`. The chapter outreach script reads both lists from the raw file
+  `internationalChapters` as `{ city, state, country, lat, lon }` (`state`
+  is optional; when set, the site shows it in place of the city, as in
+  "Tamil Nadu, India"), never in `chapters`. The pin goes on the world inset
+  under the US map, and the chapter and country counts update. The first
+  entry in `chapters` is the founding chapter (Cleveland); the headline
+  chapter count in `lib/chapters.ts` leaves it out, so keep it first. The chapter outreach script reads both lists from the raw file
   on GitHub, so keep those key names.
 - Keep components small and reusable. If the same markup appears on two pages,
   pull it into `src/components/`.

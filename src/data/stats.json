@@ -1,8 +1,8 @@
 {
-  "treesPlanted": "10,000",
-  "co2AbsorbedYearly": "240 Tons",
+  "treesPlanted": "11,000",
+  "co2AbsorbedYearly": "260 Tons",
   "volunteerHours": "2,000+",
-  "kidsTaught": "40+",
+  "kidsTaught": "90+",
   "counties": ["Geauga", "Lorain", "Cuyahoga", "Ashtabula"],
   "founded": "2024-08",
   "state": "OH",
@@ -20,7 +20,7 @@
   ],
   "internationalChapters": [
     { "city": "Mutare", "country": "Zimbabwe", "lat": -18.9707, "lon": 32.6709 },
-    { "country": "India" }
+    { "city": "Coimbatore", "state": "Tamil Nadu", "country": "India", "lat": 11.0168, "lon": 76.9558 }
   ],
   "ein": "81-2908499",
   "email": "contact@rootsoftomorrow.org",

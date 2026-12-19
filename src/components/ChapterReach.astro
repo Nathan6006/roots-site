@@ -1,0 +1,31 @@
+---
+// The full chapter map: the US map with its pins, and under it the small
+// world map with the chapters abroad written out. Used on the home page and
+// in the chapter page's hero. Everything reads off stats.json.
+import ChapterMap from "./ChapterMap.astro";
+import WorldMap from "./WorldMap.astro";
+import { abroadPlaces } from "../lib/chapters";
+
+interface Props {
+  class?: string;
+  // Background of the world-map card, to suit what it sits on.
+  insetClass?: string;
+}
+const { class: className, insetClass = "bg-paper/70" } = Astro.props;
+---
+
+<div class:list={["w-full max-w-xl", className]}>
+  <ChapterMap />
+  <!-- Stacked on phones, side by side from sm up. -->
+  <div class:list={["mt-4 flex flex-col gap-3 rounded-2xl p-4 ring-1 ring-canopy/10 sm:flex-row sm:items-center sm:gap-5 sm:p-3", insetClass]}>
+    <WorldMap compact class="w-full max-w-xs shrink-0 sm:w-56" />
+    <p class="min-w-0 text-sm leading-snug text-soil/75">
+      <span class="block font-semibold uppercase tracking-[0.14em] text-moss">Outside the US</span>
+      <span class="mt-1 block font-display text-lg text-canopy">
+        {abroadPlaces.map((place, i) => (
+          <>{i > 0 && " · "}<span class="whitespace-nowrap">{place}</span></>
+        ))}
+      </span>
+    </p>
+  </div>
+</div>

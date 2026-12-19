@@ -2,12 +2,13 @@
 import stats from "../data/stats.json";
 import { Image } from "astro:assets";
 import logo from "../assets/rootslogo-128.png";
+import { reach } from "../lib/chapters";
 
 const { seamless = false } = Astro.props;
 ---
 
 <footer class:list={["bg-canopy text-paper", { "mt-24": !seamless }]}>
-  <div class="mx-auto max-w-6xl px-6 py-14">
+  <div class="page-wrap py-14">
     <div class="grid gap-10 md:grid-cols-3">
       <div>
         <div class="flex items-center gap-2 font-display text-xl font-600">
@@ -15,7 +16,8 @@ const { seamless = false } = Astro.props;
           Roots of Tomorrow
         </div>
         <p class="mt-4 max-w-xs text-sm leading-relaxed text-sprout">
-          A youth-led nonprofit restoring native forests across Northeast Ohio.
+          A youth-led nonprofit planting native trees. Started in Northeast
+          Ohio, with student chapters now in {reach}.
         </p>
       </div>
 

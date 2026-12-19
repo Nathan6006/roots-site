@@ -1,0 +1,62 @@
+---
+// Small world map for the chapters outside the US (the inset under the US
+// chapter map on the home page). Country outlines are Natural Earth 1:110m
+// (via world-atlas), heavily simplified and rounded to whole units, projected
+// with Equal Earth: fine at inset size, too coarse to show large. Countries
+// with a chapter are filled; chapters with lat/lon get a pin. `compact` pins
+// only the chapters abroad, since the US map above already pins the rest.
+import world from "../data/world-countries.json";
+import stats from "../data/stats.json";
+import { intlChapters as intl } from "../lib/chapters";
+
+interface Props {
+  compact?: boolean;
+  class?: string;
+}
+const { compact = false, class: className } = Astro.props;
+
+// Equal Earth, matching d3's geoEqualEarth with the scale and translate the
+// outlines were generated with.
+const A1 = 1.340264, A2 = -0.081106, A3 = 0.000893, A4 = 0.003796, M = Math.sqrt(3) / 2;
+function project(lon: number, lat: number): [number, number] {
+  const lambda = (lon * Math.PI) / 180;
+  const l = Math.asin(M * Math.sin((lat * Math.PI) / 180));
+  const l2 = l * l, l6 = l2 * l2 * l2;
+  const x = (lambda * Math.cos(l)) / (M * (A1 + 3 * A2 * l2 + l6 * (7 * A3 + 9 * A4 * l2)));
+  const y = l * (A1 + A2 * l2 + l6 * (A3 + A4 * l2));
+  return [world.translate[0] + world.scale * x, world.translate[1] - world.scale * y];
+}
+
+const { width, height } = world.view;
+const paths: Record<string, string> = world.countries;
+const active = new Set(["United States of America", ...intl.map((c) => c.country)]);
+
+const cities = [
+  ...stats.chapters.map((c) => ({ label: `${c.city}, ${c.state}`, lat: c.lat, lon: c.lon, abroad: false })),
+  ...intl
+    .filter((c) => c.lat !== undefined && c.lon !== undefined)
+    .map((c) => ({ label: [c.state ?? c.city, c.country].filter(Boolean).join(", "), lat: c.lat!, lon: c.lon!, abroad: true })),
+].map((c) => {
+  const [x, y] = project(c.lon, c.lat);
+  return { ...c, left: (x / width) * 100, top: (y / height) * 100 };
+});
+---
+
+<div class:list={["relative w-full", className]}>
+  <svg viewBox={`0 0 ${width} ${height}`} class="block h-auto w-full" role="img" aria-label="World map with the countries that have a Roots of Tomorrow chapter filled in" stroke-linejoin="round">
+    <g class="fill-canopy/12 stroke-paper" stroke-width={compact ? 0.8 : 0.6}>
+      {Object.entries(paths).filter(([name]) => !active.has(name)).map(([, d]) => <path d={d} />)}
+    </g>
+    <g class="fill-leaf/70 stroke-paper" stroke-width={compact ? 0.8 : 0.6}>
+      {Object.entries(paths).filter(([name]) => active.has(name)).map(([, d]) => <path d={d} />)}
+    </g>
+  </svg>
+  <ul class="absolute inset-0" aria-label="Chapter locations">
+    {cities.filter((c) => !compact || c.abroad).map((c) => (
+      <li class="group/dot absolute" style={`left:${c.left.toFixed(2)}%;top:${c.top.toFixed(2)}%`}>
+        <span class:list={["absolute block -translate-x-1/2 -translate-y-1/2 rounded-full bg-canopy ring-2 ring-paper", compact ? "h-2 w-2" : "h-2.5 w-2.5"]}></span>
+        <span class="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-canopy px-3 py-1 text-xs text-paper opacity-0 transition group-hover/dot:opacity-100">{c.label}</span>
+      </li>
+    ))}
+  </ul>
+</div>

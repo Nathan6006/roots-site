@@ -1,9 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import CtaBand from "../components/CtaBand.astro";
-import ChapterMap from "../components/ChapterMap.astro";
+import ChapterReach from "../components/ChapterReach.astro";
 import stats from "../data/stats.json";
-import { chapters, stateCount, STATE_COUNT, spell, capitalize, listFormat } from "../lib/chapters";
+import { stateCount, STATE_COUNT, spell, capitalize } from "../lib/chapters";
 import { Image } from "astro:assets";
 import chapterBanner from "../assets/images/chapterBanner.jpg";
 import chapterImage from "../assets/images/chapterImage.jpg";
@@ -38,8 +38,6 @@ const youBring = [
 
 // The map copy reads its numbers off the chapter list in stats.json.
 const mapHeadline = `${capitalize(spell(stateCount))} ${stateCount === 1 ? "state" : "states"} down. ${capitalize(spell(STATE_COUNT - stateCount))} open.`;
-const [, ...laterChapters] = chapters;
-const laterChapterList = listFormat(laterChapters.map((chapter) => chapter.city));
 
 const steps = [
   {
@@ -78,29 +76,44 @@ const steps = [
     />
     <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-canopy/70 via-canopy/60 to-canopy/80"></div>
     <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24" style="background: linear-gradient(to bottom, rgba(251,250,245,0) 0%, rgba(251,250,245,0.02) 45%, rgba(251,250,245,0.08) 65%, rgba(251,250,245,0.2) 80%, rgba(251,250,245,0.45) 90%, rgba(251,250,245,0.75) 96%, rgba(251,250,245,1) 100%);"></div>
-    <div class="rise-in relative mx-auto w-full max-w-6xl px-8 pb-16 pt-24">
-      <p class="mb-5 text-xs font-600 uppercase tracking-[0.14em] text-sprout">Chapters</p>
-      <h1 class="max-w-3xl font-display text-5xl font-600 leading-tight text-paper sm:text-7xl">
-        Start a chapter where you live.
-      </h1>
-      <p class="mt-7 max-w-2xl text-xl leading-relaxed text-paper/80">
-        Roots of Tomorrow started with students in Northeast Ohio who wanted more trees in the woods near them. It works anywhere someone is willing to start it.
-      </p>
-      <div class="mt-10 flex flex-wrap gap-4">
-        <a
-          href={stats.chapterApplicationUrl}
-          target="_blank"
-          rel="noopener"
-          class="rounded-full bg-paper px-8 py-3.5 text-base font-600 text-canopy shadow-md transition-colors duration-200 hover:bg-sprout"
-        >
-          Apply to start a chapter
-        </a>
-        <a
-          href="#how-it-works"
-          class="rounded-full border border-paper/60 px-8 py-3.5 text-base font-600 text-paper backdrop-blur-sm transition-colors duration-200 hover:bg-paper/15"
-        >
-          How it works
-        </a>
+    <!-- Text on the left, the chapter map on the right (below on phones).
+         The map sits on a paper card because its colours are made for a
+         light background. A handful of states filled in against a mostly
+         empty map is the pitch: every open state is an argument for
+         applying. -->
+    <div class="rise-in relative page-wrap grid items-center gap-12 pb-28 pt-24 lg:grid-cols-[1fr_minmax(0,36rem)]">
+      <div>
+        <p class="mb-5 text-xs font-600 uppercase tracking-[0.14em] text-sprout">Chapters</p>
+        <h1 class="max-w-3xl font-display text-5xl font-600 leading-tight text-paper sm:text-6xl xl:text-7xl">
+          Start a chapter where you live.
+        </h1>
+        <p class="mt-7 max-w-xl text-xl leading-relaxed text-paper/80">
+          Plant native trees or teach people about the woods near them. One
+          event a year, and we help you run it.
+        </p>
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a
+            href={stats.chapterApplicationUrl}
+            target="_blank"
+            rel="noopener"
+            class="btn btn-light"
+          >
+            Apply to start a chapter
+            <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+          <a
+            href="#how-it-works"
+            class="btn btn-ghost-light"
+          >
+            How it works
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-3xl bg-paper p-5 shadow-2xl ring-1 ring-canopy/10 sm:p-7">
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-moss">The map so far</p>
+        <p class="mt-2 font-display text-2xl leading-tight text-canopy sm:text-3xl">{mapHeadline}</p>
+        <ChapterReach class="mt-5 max-w-none" insetClass="bg-cream/60" />
       </div>
     </div>
   </section>
@@ -115,8 +128,8 @@ const steps = [
   </script>
 
   <!-- What a chapter is -->
-  <section class="px-6 py-20">
-    <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2" data-reveal>
+  <section class="page-px py-20">
+    <div class="grid items-center gap-12 lg:grid-cols-2" data-reveal>
       <div>
         <p class="text-sm font-600 uppercase tracking-[0.14em] text-moss">What a chapter is</p>
         <h2 class="mt-3 font-display text-3xl font-600 leading-tight text-canopy sm:text-4xl">
@@ -149,8 +162,8 @@ const steps = [
   </section>
 
   <!-- The two kinds of chapter -->
-  <section class="bg-cream/50 px-6 py-20">
-    <div class="mx-auto max-w-6xl">
+  <section class="bg-cream/50 page-px py-20">
+    <div>
       <div class="max-w-2xl" data-reveal>
         <p class="text-sm font-600 uppercase tracking-[0.14em] text-moss">Two kinds of chapter</p>
         <h2 class="mt-3 font-display text-3xl font-600 leading-tight text-canopy sm:text-4xl">
@@ -174,8 +187,8 @@ const steps = [
   </section>
 
   <!-- What we provide / what you bring -->
-  <section class="px-6 py-20">
-    <div class="mx-auto max-w-6xl">
+  <section class="page-px py-20">
+    <div>
       <div class="max-w-2xl" data-reveal>
         <p class="text-sm font-600 uppercase tracking-[0.14em] text-moss">Who does what</p>
         <h2 class="mt-3 font-display text-3xl font-600 leading-tight text-canopy sm:text-4xl">
@@ -212,8 +225,8 @@ const steps = [
   </section>
 
   <!-- How it works -->
-  <section id="how-it-works" class="scroll-mt-24 bg-cream/50 px-6 py-20">
-    <div class="mx-auto max-w-6xl">
+  <section id="how-it-works" class="scroll-mt-24 bg-cream/50 page-px py-20">
+    <div>
       <div class="max-w-2xl" data-reveal>
         <p class="text-sm font-600 uppercase tracking-[0.14em] text-moss">How it works</p>
         <h2 class="mt-3 font-display text-3xl font-600 leading-tight text-canopy sm:text-4xl">
@@ -238,37 +251,10 @@ const steps = [
     </div>
   </section>
 
-  <!-- The chapters map. A handful of states filled in against a mostly empty
-       map is the pitch, since every unclaimed state is an argument for
-       applying. Hovering a pin shows the chapter's city. -->
-  <section class="px-6 py-20">
-    <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2" data-reveal>
-      <div>
-        <p class="text-sm font-600 uppercase tracking-[0.14em] text-moss">The map so far</p>
-        <h2 class="mt-3 font-display text-3xl font-600 leading-tight text-canopy sm:text-4xl">
-          {mapHeadline}
-        </h2>
-        <p class="mt-6 text-lg leading-relaxed text-soil/75">
-          Roots of Tomorrow started in Northeast Ohio. Since then, students in
-          {laterChapterList} have started chapters of their own, and they
-          applied the same way you would. Each pin on the map is a chapter.
-        </p>
-        <p class="mt-5 text-lg leading-relaxed text-soil/75">
-          If your state is still empty, your chapter would be the first one
-          there.
-        </p>
-      </div>
-
-      <div class="flex justify-center lg:justify-self-center">
-        <ChapterMap />
-      </div>
-    </div>
-  </section>
-
   <!-- Apply. Light panel on purpose: the CtaBand below is dark canopy, and two
        dark panels back to back flattens the end of the page. -->
-  <section class="px-6 pt-20" data-reveal>
-    <div class="mx-auto max-w-6xl rounded-3xl border border-canopy/10 bg-cream/60 px-8 py-14 text-center shadow-sm sm:px-14">
+  <section class="page-px pt-20" data-reveal>
+    <div class="rounded-3xl border border-canopy/10 bg-cream/60 px-8 py-14 text-center shadow-sm sm:px-14">
       <p class="text-xs font-600 uppercase tracking-[0.14em] text-moss">Apply</p>
       <h2 class="mx-auto mt-4 max-w-2xl font-display text-3xl font-600 leading-tight text-canopy sm:text-4xl">
         Tell us where you'd start.
@@ -283,13 +269,14 @@ const steps = [
           href={stats.chapterApplicationUrl}
           target="_blank"
           rel="noopener"
-          class="rounded-full bg-canopy px-8 py-3.5 text-base font-600 text-paper shadow-md transition-colors duration-200 hover:bg-leaf"
+          class="btn btn-solid"
         >
           Start the application
+          <span class="btn-arrow" aria-hidden="true">&rarr;</span>
         </a>
         <a
           href="/contact/"
-          class="rounded-full border border-canopy/25 px-8 py-3.5 text-base font-600 text-canopy transition-colors duration-200 hover:bg-canopy/5"
+          class="btn btn-ghost"
         >
           Ask a question first
         </a>
