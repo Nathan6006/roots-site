@@ -230,9 +230,8 @@ directly; pass props instead.
   `internationalChapters` as `{ city, state, country, lat, lon }` (`state`
   is optional; when set, the site shows it in place of the city, as in
   "Tamil Nadu, India"), never in `chapters`. The pin goes on the world inset
-  under the US map, and the chapter and country counts update. The first
-  entry in `chapters` is the founding chapter (Cleveland); the headline
-  chapter count in `lib/chapters.ts` leaves it out, so keep it first. The chapter outreach script reads both lists from the raw file
+  under the US map, and the chapter and country counts update. The headline
+  chapter count in `lib/chapters.ts` counts every entry in both lists. The chapter outreach script reads both lists from the raw file
   on GitHub, so keep those key names.
 - Keep components small and reusable. If the same markup appears on two pages,
   pull it into `src/components/`.

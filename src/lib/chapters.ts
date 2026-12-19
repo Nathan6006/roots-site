@@ -35,10 +35,9 @@ export const listFormat = (items: string[]) =>
 export type IntlChapter = { city?: string; state?: string; country: string; lat?: number; lon?: number };
 export const intlChapters = stats.internationalChapters as IntlChapter[];
 export const abroadCountries = [...new Set(intlChapters.map((c) => c.country))];
-// The first entry in `chapters` is the founding chapter in Cleveland, the
-// one every other chapter grew out of (the chapter page lists "since then"
-// from the second entry on). The headline chapter count leaves it out.
-export const totalChapterCount = chapterCount - 1 + intlChapters.length;
+// Every chapter on the map, US and abroad, so the headline number matches
+// the pins and the list.
+export const totalChapterCount = chapterCount + intlChapters.length;
 export const countryCount = 1 + abroadCountries.length;
 export const abroadPlaces = intlChapters.map((c) =>
   [c.state ?? c.city, c.country].filter(Boolean).join(", "),
