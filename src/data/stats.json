@@ -20,7 +20,8 @@
   ],
   "internationalChapters": [
     { "city": "Mutare", "country": "Zimbabwe", "lat": -18.9707, "lon": 32.6709 },
-    { "city": "Coimbatore", "state": "Tamil Nadu", "country": "India", "lat": 11.0168, "lon": 76.9558 }
+    { "city": "Coimbatore", "state": "Tamil Nadu", "country": "India", "lat": 11.0168, "lon": 76.9558 },
+    { "city": "Lyon", "country": "France", "lat": 45.764, "lon": 4.8357 }
   ],
   "ein": "81-2908499",
   "email": "contact@rootsoftomorrow.org",

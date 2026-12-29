@@ -42,5 +42,8 @@ export const countryCount = 1 + abroadCountries.length;
 export const abroadPlaces = intlChapters.map((c) =>
   [c.state ?? c.city, c.country].filter(Boolean).join(", "),
 );
-// "seven US states, Zimbabwe, and India"
-export const reach = listFormat([`${spell(stateCount)} US states`, ...abroadCountries]);
+// "seven US states and three other countries"
+const abroadCount = abroadCountries.length;
+export const reach = abroadCount
+  ? `${spell(stateCount)} US states and ${spell(abroadCount)} other ${abroadCount === 1 ? "country" : "countries"}`
+  : `${spell(stateCount)} US states`;
